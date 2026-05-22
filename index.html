@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wanderlust — A smart travel planner and local explorer to discover destinations, plan trips, calculate budgets, and explore the world." />
+  <meta name="keywords" content="travel planner, trip planner, destinations, budget calculator, weather, local explorer, wanderlust" />
+  <meta name="author" content="Wanderlust Travel Co." />
+
+  <!-- Title -->
+  <title>Wanderlust — Smart Travel Planner</title>
+
+  <!-- External Fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet (Absolute Reference) -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       HEADER & NAVIGATION
+  ══════════════════════════════════════════ -->
+  <header id="site-header">
+    <nav class="navbar" role="navigation" aria-label="Main Navigation">
+      <div class="nav-brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-name">Wanderlust</span>
+      </div>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#destinations" class="nav-link">Explore</a></li>
+        <li><a href="#planner" class="nav-link">Plan Trip</a></li>
+        <li><a href="#budget" class="nav-link">Budget</a></li>
+        <li><a href="#weather" class="nav-link">Weather</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#tips" class="nav-link">Tips</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Light/Dark Mode Toggle -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle theme">
+          <span class="theme-icon" id="theme-icon">☀</span>
+        </button>
+        <!-- Hamburger Menu -->
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════ -->
+  <main>
+
+    <!-- ─── HERO SECTION ─── -->
+    <section id="hero" class="hero" aria-label="Hero">
+      <div class="hero-bg">
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+        <div class="hero-orb orb-3"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal-up">Your Journey Begins Here</p>
+        <h1 class="hero-title reveal-up">
+          <span>Discover the</span>
+          <em>World's Hidden</em>
+          <span>Wonders</span>
+        </h1>
+        <p class="hero-subtitle reveal-up">Plan smart. Travel far. Live the story. Every destination is a chapter waiting to be written.</p>
+        <div class="hero-cta reveal-up">
+          <a href="#destinations" class="btn btn-primary">Start Exploring</a>
+          <a href="#planner" class="btn btn-ghost">Plan My Trip</a>
+        </div>
+        <!-- Animated Stats -->
+        <div class="hero-stats reveal-up">
+          <div class="stat-item">
+            <span class="stat-num" data-target="194">0</span>
+            <span class="stat-label">Countries</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="12400">0</span>
+            <span class="stat-label">Destinations</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="98">0</span>
+            <span class="stat-label">% Happy Travelers</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ─── DESTINATION EXPLORER ─── -->
+    <section id="destinations" class="section destinations-section" aria-label="Destinations">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Explore the Globe</p>
+          <h2 class="section-title">Top Destinations</h2>
+          <p class="section-desc">From ancient ruins to modern skylines — discover your next obsession.</p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="filter-bar reveal-up">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="dest-search" placeholder="Search destinations, countries…" aria-label="Search destinations" />
+          </div>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="beach">🏖 Beach</button>
+            <button class="chip" data-filter="mountain">⛰ Mountain</button>
+            <button class="chip" data-filter="city">🏙 City</button>
+            <button class="chip" data-filter="culture">🏛 Culture</button>
+            <button class="chip" data-filter="adventure">🧗 Adventure</button>
+          </div>
+          <div class="sort-wrap">
+            <label for="sort-select" class="sr-only">Sort by</label>
+            <select id="sort-select" aria-label="Sort destinations">
+              <option value="default">Sort: Featured</option>
+              <option value="name-asc">Name A–Z</option>
+              <option value="name-desc">Name Z–A</option>
+              <option value="budget-asc">Budget ↑</option>
+              <option value="budget-desc">Budget ↓</option>
+              <option value="rating-desc">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Destination Cards Grid -->
+        <div class="destinations-grid" id="destinations-grid" role="list">
+          <!-- Cards injected by JS -->
+        </div>
+
+        <!-- No Results -->
+        <div class="no-results hidden" id="no-results">
+          <p>✦ No destinations match your search. Try different keywords.</p>
+        </div>
+
+        <!-- Countries API Section -->
+        <div class="country-explorer reveal-up">
+          <h3>Country Explorer <span class="tag">Live Data</span></h3>
+          <div class="country-search-wrap">
+            <input type="search" id="country-search" placeholder="Search a country (e.g. Japan, France)…" aria-label="Search country info" />
+            <button class="btn btn-sm" id="country-btn">Explore</button>
+          </div>
+          <div id="country-result" class="country-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TRIP TABLE ─── -->
+    <section id="trip-table" class="section table-section" aria-label="Trip Comparison Table">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Compare & Decide</p>
+          <h2 class="section-title">Destination Overview</h2>
+        </div>
+
+        <!-- Table Controls -->
+        <div class="table-controls reveal-up">
+          <input type="search" id="table-search" placeholder="Filter table…" aria-label="Filter table" />
+          <div class="table-filters">
+            <button class="chip active" data-table-filter="all">All</button>
+            <button class="chip" data-table-filter="beach">Beach</button>
+            <button class="chip" data-table-filter="mountain">Mountain</button>
+            <button class="chip" data-table-filter="city">City</button>
+            <button class="chip" data-table-filter="culture">Culture</button>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal-up">
+          <table id="trip-data-table" role="grid" aria-label="Destination comparison table">
+            <thead>
+              <tr>
+                <th data-col="name" class="sortable" scope="col">Destination <span class="sort-arrow">↕</span></th>
+                <th data-col="budget" class="sortable" scope="col">Budget/Day <span class="sort-arrow">↕</span></th>
+                <th data-col="days" class="sortable" scope="col">Ideal Days <span class="sort-arrow">↕</span></th>
+                <th data-col="transport" scope="col">Transport</th>
+                <th data-col="weather" scope="col">Climate</th>
+                <th data-col="rating" class="sortable" scope="col">Rating <span class="sort-arrow">↕</span></th>
+                <th scope="col">Category</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TRIP PLANNER FORM ─── -->
+    <section id="planner" class="section planner-section" aria-label="Trip Planner">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Build Your Adventure</p>
+          <h2 class="section-title">Plan My Trip</h2>
+          <p class="section-desc">Fill in the details and we'll craft your perfect itinerary.</p>
+        </div>
+
+        <div class="planner-layout reveal-up">
+          <form id="trip-form" class="trip-form" novalidate aria-label="Trip planning form">
+            <!-- Personal Info -->
+            <fieldset class="form-group">
+              <legend>Traveler Info</legend>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="traveler-name">Full Name *</label>
+                  <input type="text" id="traveler-name" name="traveler-name" placeholder="Your full name" required />
+                  <span class="field-error" id="err-name"></span>
+                </div>
+                <div class="form-field">
+                  <label for="traveler-email">Email Address *</label>
+                  <input type="email" id="traveler-email" name="traveler-email" placeholder="you@example.com" required />
+                  <span class="field-error" id="err-email"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="travelers-count">Number of Travelers *</label>
+                  <input type="number" id="travelers-count" name="travelers-count" min="1" max="50" placeholder="e.g. 2" required />
+                  <span class="field-error" id="err-count"></span>
+                </div>
+                <div class="form-field">
+                  <label for="trip-type">Trip Type *</label>
+                  <select id="trip-type" name="trip-type" required>
+                    <option value="">Select type…</option>
+                    <option value="solo">Solo Adventure</option>
+                    <option value="couple">Romantic Couple</option>
+                    <option value="family">Family Vacation</option>
+                    <option value="group">Group Travel</option>
+                    <option value="business">Business Trip</option>
+                  </select>
+                  <span class="field-error" id="err-type"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Trip Details -->
+            <fieldset class="form-group">
+              <legend>Trip Details</legend>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="dest-from">Departing From *</label>
+                  <input type="text" id="dest-from" name="dest-from" placeholder="City or country" required />
+                  <span class="field-error" id="err-from"></span>
+                </div>
+                <div class="form-field">
+                  <label for="dest-to">Destination *</label>
+                  <input type="text" id="dest-to" name="dest-to" placeholder="City or country" required />
+                  <span class="field-error" id="err-to"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="date-depart">Departure Date *</label>
+                  <input type="date" id="date-depart" name="date-depart" required />
+                  <span class="field-error" id="err-depart"></span>
+                </div>
+                <div class="form-field">
+                  <label for="date-return">Return Date *</label>
+                  <input type="date" id="date-return" name="date-return" required />
+                  <span class="field-error" id="err-return"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="transport-mode">Transport Mode</label>
+                  <select id="transport-mode" name="transport-mode">
+                    <option value="flight">✈ Flight</option>
+                    <option value="train">🚆 Train</option>
+                    <option value="road">🚗 Road Trip</option>
+                    <option value="cruise">🚢 Cruise</option>
+                    <option value="bus">🚌 Bus</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="accommodation">Accommodation</label>
+                  <select id="accommodation" name="accommodation">
+                    <option value="hotel">🏨 Hotel</option>
+                    <option value="hostel">🛏 Hostel</option>
+                    <option value="airbnb">🏠 Airbnb</option>
+                    <option value="resort">🌴 Resort</option>
+                    <option value="camping">⛺ Camping</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Budget -->
+            <fieldset class="form-group">
+              <legend>Budget & Notes</legend>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="total-budget">Total Budget (USD) *</label>
+                  <input type="number" id="total-budget" name="total-budget" min="100" placeholder="e.g. 3000" required />
+                  <span class="field-error" id="err-budget"></span>
+                </div>
+                <div class="form-field">
+                  <label for="interests">Interests</label>
+                  <input type="text" id="interests" name="interests" placeholder="Food, hiking, history…" />
+                </div>
+              </div>
+              <div class="form-field full-width">
+                <label for="trip-notes">Additional Notes</label>
+                <textarea id="trip-notes" name="trip-notes" rows="3" placeholder="Special requests, dietary needs, accessibility requirements…"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">Save Trip Plan ✦</button>
+              <button type="button" class="btn btn-ghost" id="clear-form">Clear Form</button>
+            </div>
+          </form>
+
+          <!-- Saved Trips Panel -->
+          <aside class="saved-trips-panel" aria-label="Saved trips">
+            <h3>My Saved Trips <span class="badge" id="trip-count">0</span></h3>
+            <div id="saved-trips-list" class="saved-trips-list">
+              <p class="empty-msg">No trips saved yet. Plan your first adventure!</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── BUDGET CALCULATOR ─── -->
+    <section id="budget" class="section budget-section" aria-label="Budget Calculator">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Travel Smart</p>
+          <h2 class="section-title">Budget Calculator</h2>
+          <p class="section-desc">Estimate your trip costs before you go.</p>
+        </div>
+
+        <div class="budget-layout reveal-up">
+          <div class="budget-form-wrap">
+            <div class="budget-inputs">
+              <div class="budget-field">
+                <label for="b-days">Number of Days</label>
+                <input type="number" id="b-days" min="1" max="365" value="7" />
+              </div>
+              <div class="budget-field">
+                <label for="b-accommodation">Accommodation / Night ($)</label>
+                <input type="number" id="b-accommodation" min="0" value="80" />
+              </div>
+              <div class="budget-field">
+                <label for="b-food">Food / Day ($)</label>
+                <input type="number" id="b-food" min="0" value="40" />
+              </div>
+              <div class="budget-field">
+                <label for="b-transport">Local Transport / Day ($)</label>
+                <input type="number" id="b-transport" min="0" value="20" />
+              </div>
+              <div class="budget-field">
+                <label for="b-activities">Activities / Day ($)</label>
+                <input type="number" id="b-activities" min="0" value="30" />
+              </div>
+              <div class="budget-field">
+                <label for="b-flights">Flights (total, $)</label>
+                <input type="number" id="b-flights" min="0" value="600" />
+              </div>
+              <div class="budget-field">
+                <label for="b-misc">Miscellaneous ($)</label>
+                <input type="number" id="b-misc" min="0" value="100" />
+              </div>
+              <div class="budget-field">
+                <label for="b-travelers-calc">Number of Travelers</label>
+                <input type="number" id="b-travelers-calc" min="1" value="1" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" id="calc-budget">Calculate Budget</button>
+          </div>
+
+          <div class="budget-result-wrap" id="budget-result-wrap">
+            <div class="budget-result">
+              <div class="result-header">
+                <span>Estimated Total</span>
+                <span class="result-total" id="result-total">$0</span>
+              </div>
+              <div class="result-breakdown" id="result-breakdown">
+                <!-- Injected by JS -->
+              </div>
+              <div class="result-tip" id="result-tip"></div>
+            </div>
+            <div class="exchange-rate-wrap">
+              <h4>Currency Converter <span class="tag">Live</span></h4>
+              <div class="exchange-inputs">
+                <input type="number" id="ex-amount" value="100" min="0" />
+                <select id="ex-from">
+                  <option value="USD">USD $</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="GBP">GBP £</option>
+                  <option value="PKR">PKR ₨</option>
+                  <option value="JPY">JPY ¥</option>
+                  <option value="AUD">AUD A$</option>
+                </select>
+                <span>→</span>
+                <select id="ex-to">
+                  <option value="PKR">PKR ₨</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="GBP">GBP £</option>
+                  <option value="USD">USD $</option>
+                  <option value="JPY">JPY ¥</option>
+                  <option value="AUD">AUD A$</option>
+                </select>
+                <button class="btn btn-sm" id="convert-btn">Convert</button>
+              </div>
+              <div id="exchange-result" class="exchange-result"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── WEATHER SECTION ─── -->
+    <section id="weather" class="section weather-section" aria-label="Weather">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Before You Pack</p>
+          <h2 class="section-title">Destination Weather</h2>
+          <p class="section-desc">Check live weather for any city before your trip.</p>
+        </div>
+        <div class="weather-search reveal-up">
+          <input type="search" id="weather-city" placeholder="Enter city name (e.g. Tokyo, Paris)…" aria-label="Search city weather" />
+          <button class="btn btn-primary" id="weather-btn">Get Weather</button>
+        </div>
+        <div id="weather-display" class="weather-display">
+          <!-- Injected by JS -->
+          <div class="weather-placeholder">
+            <div class="weather-placeholder-icon">🌍</div>
+            <p>Search a city to see live weather data</p>
+          </div>
+        </div>
+        <!-- Popular Cities Quick Buttons -->
+        <div class="quick-cities reveal-up">
+          <span>Quick select:</span>
+          <button class="city-pill" data-city="Tokyo">Tokyo</button>
+          <button class="city-pill" data-city="Paris">Paris</button>
+          <button class="city-pill" data-city="New York">New York</button>
+          <button class="city-pill" data-city="Dubai">Dubai</button>
+          <button class="city-pill" data-city="Bali">Bali</button>
+          <button class="city-pill" data-city="London">London</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── GALLERY SECTION ─── -->
+    <section id="gallery" class="section gallery-section" aria-label="Travel Gallery">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Visual Journey</p>
+          <h2 class="section-title">Travel Gallery</h2>
+          <p class="section-desc">A curated collection of breathtaking destinations.</p>
+        </div>
+
+        <!-- Gallery Filter -->
+        <div class="gallery-filters reveal-up">
+          <button class="chip active" data-gallery="all">All</button>
+          <button class="chip" data-gallery="landscape">Landscapes</button>
+          <button class="chip" data-gallery="city">Cities</button>
+          <button class="chip" data-gallery="nature">Nature</button>
+          <button class="chip" data-gallery="culture">Culture</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+          <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">✕</button>
+          <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+          <button class="lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+          <figure class="lightbox-figure">
+            <img id="lightbox-img" src="" alt="" />
+            <figcaption id="lightbox-caption"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TRAVEL TIPS SECTION ─── -->
+    <section id="tips" class="section tips-section" aria-label="Travel Tips">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Expert Advice</p>
+          <h2 class="section-title">Traveler's Playbook</h2>
+          <p class="section-desc">Essential tips from seasoned globetrotters.</p>
+        </div>
+
+        <div class="tips-grid" id="tips-grid">
+          <!-- Expand/collapse tip cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT / FOOTER SECTION ─── -->
+    <section id="contact" class="section contact-section" aria-label="Contact">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">Get In Touch</p>
+          <h2 class="section-title">Start Your Journey</h2>
+          <p class="section-desc">Have questions? We'd love to help you plan your dream trip.</p>
+        </div>
+        <div class="contact-layout reveal-up">
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="c-name">Name *</label>
+              <input type="text" id="c-name" placeholder="Your name" required />
+              <span class="field-error" id="err-c-name"></span>
+            </div>
+            <div class="form-field">
+              <label for="c-email">Email *</label>
+              <input type="email" id="c-email" placeholder="you@example.com" required />
+              <span class="field-error" id="err-c-email"></span>
+            </div>
+            <div class="form-field">
+              <label for="c-subject">Subject</label>
+              <input type="text" id="c-subject" placeholder="How can we help?" />
+            </div>
+            <div class="form-field">
+              <label for="c-message">Message *</label>
+              <textarea id="c-message" rows="4" placeholder="Tell us about your dream trip…" required></textarea>
+              <span class="field-error" id="err-c-message"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Send Message ✦</button>
+          </form>
+
+          <div class="contact-info">
+            <article class="contact-card">
+              <span class="contact-icon">✈</span>
+              <h4>Travel Planning</h4>
+              <p>hello@wanderlust.travel</p>
+            </article>
+            <article class="contact-card">
+              <span class="contact-icon">📍</span>
+              <h4>Our Offices</h4>
+              <p>New York · London · Tokyo · Dubai</p>
+            </article>
+            <article class="contact-card">
+              <span class="contact-icon">⏱</span>
+              <h4>Available</h4>
+              <p>Mon–Fri, 9am–6pm GMT</p>
+            </article>
+            <article class="contact-card newsletter-card">
+              <h4>✦ Newsletter</h4>
+              <p>Get weekly destination inspiration in your inbox.</p>
+              <div class="newsletter-input">
+                <input type="email" id="newsletter-email" placeholder="your@email.com" />
+                <button class="btn btn-sm" id="newsletter-btn">Subscribe</button>
+              </div>
+              <span id="newsletter-msg" class="success-msg"></span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-layout">
+        <div class="footer-brand">
+          <span class="brand-icon">✦</span>
+          <span class="brand-name">Wanderlust</span>
+          <p>Crafting unforgettable journeys for explorers around the world since 2024.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#planner">Trip Planner</a></li>
+            <li><a href="#budget">Budget Tools</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#tips">Travel Tips</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Follow Along</h5>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Wanderlust Travel Co. All rights reserved. Built with ✦ for adventurers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- Script (Absolute Reference) -->
+  <script src="script.js"></script>
+</body>
+</html>
